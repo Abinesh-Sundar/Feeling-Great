@@ -1,0 +1,28 @@
+# Personal database & local data (never commit personal entries)
+app/data/*.db
+app/data/*.db-wal
+app/data/*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+app/frontend/dist/
+
+# Office / PDFs / OS temp files
+*.pdf
+~$*
+.DS_Store
+Thumbs.db
+
+# Local agent/tool caches
+.agent/
+.agents/
+.impeccable/
