@@ -1,3 +1,9 @@
+# Environment / secrets (never commit)
+.env
+app/.env
+.env.*
+!.env.example
+
 # Personal database & local data (never commit personal entries)
 app/data/*.db
 app/data/*.db-wal

@@ -11,6 +11,23 @@ from typing import Any, Iterator
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "data" / "feeling_great.db"
 
+
+def load_local_env() -> None:
+    """Load key=value pairs from app/.env or repo-root .env if present (without overriding OS env)."""
+    app_dir = Path(__file__).resolve().parent.parent
+    for env_path in (app_dir / ".env", app_dir.parent / ".env"):
+        if not env_path.is_file():
+            continue
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+
 SQLITE_SCHEMA_SQL = """
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;

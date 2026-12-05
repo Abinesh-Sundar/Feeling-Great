@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from .database import DEFAULT_DB_PATH, get_connection, get_database_url, init_db, row_to_entry_dict
+from .database import DEFAULT_DB_PATH, get_connection, get_database_url, init_db, load_local_env, row_to_entry_dict
 from .models import EntryCreate, EntryUpdate, PreferenceSet
 from .scoring import compute_scores
 
@@ -445,4 +445,5 @@ def create_app(db_path: Path | str | None = None, database_url: str | None = Non
     return app
 
 
+load_local_env()
 app = create_app()
